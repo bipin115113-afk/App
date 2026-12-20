@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: cb4e3963-e702-4ea0-ac59-4358c3b8e2e6
+
+localResources:
+  collections:
+    - ../Task-Manager-API.postman_collection.json

@@ -1,0 +1,77 @@
+### Task Manager API – sample requests
+### Works with the VS Code "REST Client" extension or JetBrains HTTP Client.
+### Run "Create task" first; it stores the new id in @taskId for the other requests.
+
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}/health
+
+### 1) CREATE – POST /api/tasks  (expects 201)
+# @name createTask
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish project report",
+  "description": "Write the 5-6 page APA report",
+  "dueDate": "2026-12-20T17:00:00Z"
+}
+
+###
+@taskId = {{createTask.response.body._id}}
+
+### 1b) CREATE – validation failure (expects 400, title missing)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "No title supplied"
+}
+
+### 2) READ ALL – GET /api/tasks  (expects 200)
+GET {{baseUrl}}/api/tasks
+
+### 2b) READ ALL – filter completed tasks only
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 2c) READ ALL – filter incomplete tasks only
+GET {{baseUrl}}/api/tasks?completed=false
+
+### 3) READ ONE – GET /api/tasks/:id  (expects 200)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 3b) READ ONE – non-existent id (expects 404)
+GET {{baseUrl}}/api/tasks/64b7f0c2a1b2c3d4e5f60789
+
+### 4) UPDATE – PATCH /api/tasks/:id  (expects 200)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 4b) UPDATE – PUT /api/tasks/:id  (expects 200)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish project report (final)",
+  "description": "Submitted",
+  "isCompleted": true
+}
+
+### 4c) UPDATE – validation failure (expects 400)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 5) DELETE – DELETE /api/tasks/:id  (expects 204)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+
+### 5b) DELETE again – already removed (expects 404)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
